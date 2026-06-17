@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "prospectador-ig",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-05-25",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Durable Object: aquí vive el agente y recuerda a quién ya prospectó
+  "durable_objects": {
+    "bindings": [{ "name": "ProspectadorIG", "class_name": "ProspectadorIG" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ProspectadorIG"] }],
+
+  // Disparo diario: cron EXTERNO (cron-job.org) hace POST a /run?key=...
+  // a las 13:00 UTC = 8:00am Bogotá. (Plan Free topa en 5 crons nativos.)
+  // Si algún día subes a Workers Paid, reactiva: "triggers": { "crons": ["0 13 * * *"] }
+
+  // Config pública (no secreta). Los modelos los puedes cambiar aquí.
+  "vars": {
+    "QUALIFY_MODEL": "claude-haiku-4-5",
+    "DRAFT_MODEL": "claude-sonnet-4-6"
+  }
+
+  // SECRETS (se suben con `wrangler secret put`, NO van aquí):
+  //   APIFY_TOKEN
+  //   ANTHROPIC_API_KEY
+  //   SHEET_WEBHOOK_URL
+  //   CALLMEBOT_PHONE
+  //   CALLMEBOT_APIKEY
+}

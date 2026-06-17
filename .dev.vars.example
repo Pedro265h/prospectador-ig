@@ -1,0 +1,19 @@
+# Copia este archivo como `.dev.vars` y rellena con tus valores reales.
+# NUNCA subas `.dev.vars` a git (ya está en .gitignore).
+# En producción, estos van como secrets: `wrangler secret put NOMBRE`
+
+# Token de Apify (scraper de Instagram) — console.apify.com → Settings → Integrations
+APIFY_TOKEN=apify_api_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+# API key de Anthropic (Claude) — console.anthropic.com → API Keys
+ANTHROPIC_API_KEY=sk-ant-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+# URL del webhook de tu Google Sheet (Apps Script publicado como Web App, acceso "Cualquier usuario")
+SHEET_WEBHOOK_URL=https://script.google.com/macros/s/XXXXXXXX/exec
+
+# WhatsApp vía CallMeBot — api.callmebot.com/whatsapp.php
+CALLMEBOT_PHONE=+57XXXXXXXXXX
+CALLMEBOT_APIKEY=000000
+
+# Candado del endpoint /run — genera uno con: openssl rand -hex 16
+RUN_TOKEN=pon-aqui-un-token-aleatorio
