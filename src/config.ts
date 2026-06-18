@@ -33,7 +33,11 @@ export const CONFIG = {
 4) Coach (de negocios, vida, fitness, etc.)
 5) Terapeuta / psicólogo / salud mental
 NO válido: marcas gigantes/corporativas, empleados, cuentas personales sin negocio,
-agencias de publicidad (son competencia), cuentas fake/spam o inactivas.`,
+agencias de publicidad (son competencia), cuentas fake/spam o inactivas.
+
+IDIOMA (regla dura): SOLO cuentas de habla hispana (LATAM o España). Descarta
+cualquier cuenta cuya bio/contenido esté en portugués, inglés u otro idioma.
+Ante la duda por el idioma, descártala.`,
 
   // ── TONO: cómo redacta el primer DM en frío ──────────────────────────
   toneGuide: `Experto en publicidad de pago (Meta Ads) que ayuda a negocios a escalar.
